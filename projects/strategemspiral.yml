@@ -1,2 +1,7 @@
 repo: "sd5913/StrategemSpiral"
 title: "Stratagem Spiral"
+description: "Card battler with keystroke/comboes tied to thrilling ultimate cards and boss battles!"
+image: "assets/StrategemSpiral.jpg"
+image_alt: "Battle scene"
+action: "play"
+link: "https://sd5913.github.io/No-Idea-project"
