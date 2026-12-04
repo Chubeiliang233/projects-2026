@@ -1,2 +1,7 @@
 repo: "sd5913/ae4pa"
-title: "Monster Hotel"
+title: "Monster Hotel · 怪物员工通道"
+description: "Go undercover as hotel staff in a 2D stealth puzzle game. Swap disguises, help monster guests, and rescue a friend. Play in a desktop browser with a keyboard."
+image: assets/monster-hotel.jpg
+image_alt: "A figure with an umbrella approaches a warmly lit Art Deco hotel in the rain."
+action: play
+link: https://sd5913.github.io/ae4pa/
