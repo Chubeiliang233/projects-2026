@@ -65,17 +65,28 @@ def load_card(path, root):
         raise ValueError('image_alt is only for a supplied image')
     return raw
 
-def render_card(card, number):
+def render_card(card):
     e = escape
     title, desc = e(card['title']), e(card['description'])
     art = (f'<img src="{e(card["image"])}" alt="{e(card["image_alt"])}" loading="lazy">'
            if 'image' in card else '<span class="fallback" aria-hidden="true"></span>')
     credit = f'<p class="credit">{e(card["credits"])}</p>' if 'credits' in card else ''
+    source = f'https://github.com/{card["repo"]}'
     action = card['action']
-    primary = f'<a class="primary" href="{e(card["link"])}">{ACTIONS[action]} <span aria-hidden="true">↗</span></a>' if action != 'source' else ''
-    return (f'<li class="project"><figure>{art}<span class="number" aria-hidden="true">{number:02d}</span></figure>'
+
+    def link(label, url, classes):
+        return (f'<a class="{classes}" href="{e(url)}" target="_blank" rel="noopener" '
+                f'aria-label="{label}: {title} (opens in a new tab)">'
+                f'{label} <span aria-hidden="true">↗</span></a>')
+
+    if action == 'source':
+        links = link('Source', source, 'card-link')
+    else:
+        links = (link(ACTIONS[action], card['link'], 'primary card-link')
+                 + link('Source', source, 'secondary'))
+    return (f'<li class="project"><figure>{art}</figure>'
             f'<div class="details"><h2>{title}</h2><p>{desc}</p>{credit}'
-            f'<div class="links" aria-label="Links for {title}">{primary}<a href="https://github.com/{e(card["repo"])}">Source <span aria-hidden="true">↗</span></a></div>'
+            f'<div class="links" aria-label="Links for {title}">{links}</div>'
             '</div></li>')
 
 def generate(root, output):
@@ -101,7 +112,7 @@ def generate(root, output):
             dest.parent.mkdir(exist_ok=True)
             shutil.copyfile(root / card['image'], dest)
     shutil.copyfile(root / 'style.css', output / 'style.css')
-    listing = '\n'.join(render_card(card, n) for n, card in enumerate(cards, 1))
+    listing = '\n'.join(render_card(card) for card in cards)
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
