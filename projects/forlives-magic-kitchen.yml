@@ -1,3 +1,7 @@
 repo: "sd5913/forlives--magic_kitchen"
-title: "Magic Kitchen"
-description: "Work a shared kitchen shift, from taking an order to serving it."
+title: "Peking Duck Beats"
+description: "Roast, slice and wrap Peking duck to the beat in a Beijing kitchen. Use mouse and keyboard, or enable your camera for gesture controls."
+action: play
+link: https://sd5913.github.io/forlives--Peking_Duck_Beats/
+image: assets/peking-duck-beats.jpg
+image_alt: "Peking Duck Beats cover with a duck wrap, glowing rhythm ingredients, red lanterns and a smiling customer."
