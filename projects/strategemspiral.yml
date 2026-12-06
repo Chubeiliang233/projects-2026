@@ -1,2 +1,7 @@
 repo: "sd5913/StrategemSpiral"
 title: "Stratagem Spiral"
+description: "Play a pixel-art tactical card battler, chain combos, stack crazy buffs, exploit enemy weaknesses, and face the Demon King."
+image: "assets/strategemspiral.png"
+image_alt: "Pixel-art title screen on a stone battlement at sunset with a fire."
+action: "play"
+link: "https://sd5913.github.io/StrategemSpiral/"
